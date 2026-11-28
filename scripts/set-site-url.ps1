@@ -6,7 +6,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 if ($BaseUrl -notmatch '^https://') {
-    throw 'BaseUrl должен начинаться с https://'
+    throw 'BaseUrl must start with https://'
 }
 
 if (-not $BaseUrl.EndsWith('/')) {
@@ -28,7 +28,7 @@ $changed = 0
 foreach ($relativePath in $files) {
     $path = Join-Path $root $relativePath
     if (-not (Test-Path -LiteralPath $path)) {
-        Write-Warning "Пропущен (не найден): $relativePath"
+        Write-Warning "Skipped (not found): $relativePath"
         continue
     }
 
@@ -36,17 +36,17 @@ foreach ($relativePath in $files) {
     if ($content.Contains($oldValue)) {
         $content = $content.Replace($oldValue, $BaseUrl)
         [System.IO.File]::WriteAllText($path, $content, $utf8NoBom)
-        Write-Host "Обновлён: $relativePath"
+        Write-Host "Updated: $relativePath"
         $changed++
     }
     else {
-        Write-Host "Без изменений: $relativePath"
+        Write-Host "No changes: $relativePath"
     }
 }
 
 if ($changed -eq 0) {
-    Write-Warning 'Плейсхолдер не найден. Возможно, адрес уже подставлен.'
+    Write-Warning 'Placeholder not found. The URL may already be set.'
 }
 else {
-    Write-Host "Готово. Заменено файлов: $changed. Новый адрес: $BaseUrl"
+    Write-Host "Done. Files updated: $changed. New URL: $BaseUrl"
 }

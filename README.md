@@ -21,8 +21,8 @@ AMP-версия одностраничного шаблона **Coeluso** и с
 └── README.md
 ```
 
-Исходная страница: `https://USERNAME.github.io/REPO/`  
-AMP-страница: `https://USERNAME.github.io/REPO/amp/`
+Исходная страница: `https://github.com/eobawne/fstack11.fss.github.io.git/`  
+AMP-страница: `https://github.com/eobawne/fstack11.fss.github.io.git/amp/`
 
 ## Что изменено в AMP-версии
 
@@ -55,23 +55,23 @@ AMP-страница: `https://USERNAME.github.io/REPO/amp/`
 .\scripts\set-site-url.ps1 -BaseUrl "https://octocat.github.io/coeluso-amp/"
 ```
 
-Скрипт заменит `https://USERNAME.github.io/REPO/` в `index.html`, `amp/index.html`, `README.md` и `pagespeed/report.md`. После этого закоммитьте изменения.
+Скрипт заменит `https://github.com/eobawne/fstack11.fss.github.io.git/` в `index.html`, `amp/index.html`, `README.md` и `pagespeed/report.md`. После этого закоммитьте изменения.
 
 > Если репозиторий называется `<username>.github.io`, адрес будет `https://<username>.github.io/` — скрипт это тоже поддерживает.
 
 ## Проверка после деплоя
 
 ```powershell
-curl.exe -I "https://USERNAME.github.io/REPO/"
-curl.exe -I "https://USERNAME.github.io/REPO/amp/"
-curl.exe -I "https://USERNAME.github.io/REPO/less/main.less"
+curl.exe -I "https://github.com/eobawne/fstack11.fss.github.io.git/"
+curl.exe -I "https://github.com/eobawne/fstack11.fss.github.io.git/amp/"
+curl.exe -I "https://github.com/eobawne/fstack11.fss.github.io.git/less/main.less"
 ```
 
 Важно:
 
 - обе страницы должны открываться без 404;
 - `less/main.less` должен отдаваться с кодом 200 — иначе исходная страница останется без стилей. В этом случае раскомментируйте в `index.html` строку `<link rel="stylesheet" href="css/main.css">` и закомментируйте подключение LESS, а в отчёте укажите это изменение;
-- AMP-страницу можно проверить на [validator.ampproject.org](https://validator.ampproject.org/) — вставьте URL `https://USERNAME.github.io/REPO/amp/` или исходный код страницы.
+- AMP-страницу можно проверить на [validator.ampproject.org](https://validator.ampproject.org/) — вставьте URL `https://github.com/eobawne/fstack11.fss.github.io.git/amp/` или исходный код страницы.
 
 ## Замеры PageSpeed Insights
 
@@ -92,7 +92,7 @@ curl.exe -I "https://USERNAME.github.io/REPO/less/main.less"
 >
 > ```powershell
 > curl.exe -G "https://pagespeedonline.googleapis.com/pagespeedonline/v5/runPagespeed" `
->   --data-urlencode "url=https://USERNAME.github.io/REPO/" `
+>   --data-urlencode "url=https://github.com/eobawne/fstack11.fss.github.io.git/" `
 >   --data-urlencode "strategy=mobile" `
 >   --data-urlencode "key=$env:PSI_API_KEY" `
 >   -o pagespeed/original-mobile.json

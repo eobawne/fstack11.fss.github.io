@@ -4,8 +4,8 @@
 
 - Инструмент: [PageSpeed Insights](https://pagespeed.web.dev/), лабораторные данные (Lighthouse).
 - Дата замеров: `__.__.____`
-- Исходная страница: `https://USERNAME.github.io/REPO/`
-- AMP-страница: `https://USERNAME.github.io/REPO/amp/`
+- Исходная страница: `https://github.com/eobawne/fstack11.fss.github.io.git/`
+- AMP-страница: `https://github.com/eobawne/fstack11.fss.github.io.git/amp/`
 - Стратегии: **Mobile** и **Desktop**.
 - Для снижения шума рекомендуется 2–3 прогона и медианное значение. В таблицу вносится медиана.
 - Скриншоты: `pagespeed/screenshots/`.
