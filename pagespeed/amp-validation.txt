@@ -1,0 +1,13 @@
+AMP HTML validation
+===================
+
+File:    amp/index.html
+Tool:    official validator_wasm.js
+Source:  https://cdn.ampproject.org/v0/validator_wasm.js
+Date:    2026-11-25
+
+Status:  PASS
+Errors:  0
+
+Note: after publishing to GitHub Pages, re-check the live URL at
+https://validator.ampproject.org/

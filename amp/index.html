@@ -1,0 +1,1056 @@
+<!doctype html>
+<html amp lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <script async src="https://cdn.ampproject.org/v0.js"></script>
+    <script async custom-element="amp-sidebar" src="https://cdn.ampproject.org/v0/amp-sidebar-0.1.js"></script>
+    <title>Coeluso - Free PSD Template (AMP)</title>
+    <link rel="canonical" href="https://USERNAME.github.io/REPO/">
+    <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
+    <meta name="description" content="AMP-версия лендинга Coeluso — бесплатного PSD-шаблона музыкального приложения.">
+
+    <style amp-custom>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            color: #ffffff;
+            background: linear-gradient(
+                180deg,
+                #0A2345 0%,
+                #092140 18%,
+                #091d37 38%,
+                #07162D 58%,
+                #040f1d 78%,
+                #020106 100%
+            );
+            background-repeat: no-repeat;
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        amp-img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 145px;
+            height: 42px;
+            padding: 0 26px;
+            border: 1px solid rgba(51, 121, 212, .6);
+            border-radius: 25px;
+            background: rgba(14, 38, 70, .5);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .5px;
+            transition: all .25s ease;
+        }
+
+        .button:hover {
+            background: #3379d4;
+            border-color: #3379d5;
+            box-shadow: 0 0 18px #3379d473;
+        }
+
+        /* ----------------------------------------------------
+           HEADER & HERO
+           ---------------------------------------------------- */
+        .header {
+            position: relative;
+            padding-bottom: 70px;
+            overflow: hidden;
+        }
+
+        .header__top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 36px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .menu-button {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 28px;
+            height: 18px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .menu-button span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            border-radius: 2px;
+            background: #3379d4;
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 75px;
+            text-align: center;
+        }
+
+        .hero__content {
+            max-width: 620px;
+            padding: 0 0 4em 0;
+        }
+
+        .hero__content h1 {
+            margin-bottom: 16px;
+            font-size: 38px;
+            font-weight: 300;
+        }
+
+        .hero__content h1 span {
+            color: #3379d4;
+            font-weight: 600;
+        }
+
+        .hero__content p {
+            max-width: 530px;
+            margin: 0 auto 30px;
+            color: #647895;
+            font-size: 14px;
+        }
+
+        .hero__showcase {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-top: 60px;
+        }
+
+        .hero__wave {
+            position: absolute;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            min-width: 1450px;
+            max-width: 1450px;
+            z-index: 1;
+            opacity: 1;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero__wave amp-img {
+            width: 100%;
+        }
+
+        .hero__screens {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 35px;
+        }
+
+        .screen {
+            position: relative;
+            flex: 0 0 240px;
+        }
+
+        .screen amp-img {
+            width: 100%;
+        }
+
+        .screen--left {
+            z-index: 2;
+            transform: scale(.88);
+            transform-origin: center;
+        }
+
+        .screen--center {
+            z-index: 3;
+            transform: translateY(0);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .5);
+        }
+
+        .screen--right {
+            z-index: 2;
+            transform: scale(.88);
+            transform-origin: center;
+        }
+
+        /* ----------------------------------------------------
+           SECTION: HEADPHONES PROMO
+           ---------------------------------------------------- */
+        .headphones-promo {
+            padding: 100px 0 120px;
+        }
+
+        .headphones-promo__layout {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .headphones-promo__image {
+            flex: 1 1 50%;
+        }
+
+        .headphones-promo__image amp-img {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .headphones-promo__content {
+            flex: 1 1 45%;
+        }
+
+        .headphones-promo__content h2 {
+            margin-bottom: 22px;
+            font-size: 32px;
+            font-weight: 300;
+        }
+
+        .headphones-promo__content h2 span {
+            color: #3379d4;
+            font-weight: 600;
+        }
+
+        .headphones-promo__content p {
+            max-width: 450px;
+            margin-bottom: 30px;
+            color: #647895;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* ----------------------------------------------------
+           SECTION: FEATURES GRID
+           ---------------------------------------------------- */
+        .features-grid {
+            padding: 60px 0 110px;
+        }
+
+        .features-grid__title {
+            margin-bottom: 75px;
+            text-align: center;
+            font-size: 32px;
+            font-weight: 300;
+        }
+
+        .features-grid__title span {
+            color: #3379d4;
+            font-weight: 600;
+        }
+
+        .features-grid__body {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .features-grid__col {
+            flex: 1 1 33%;
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+
+        .features-grid__phone {
+            flex: 0 0 290px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .features-grid__phone-wrap {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 275px;
+        }
+
+        .features-grid__phone-wrap::after {
+            content: "";
+            position: absolute;
+            bottom: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 320px;
+            height: 65px;
+            border-radius: 50%;
+            background: radial-gradient(
+                ellipse at center,
+                rgba(0, 0, 0, 0.623) 0%,
+                rgba(2, 8, 18, 0.377) 45%,
+                transparent 75%
+            );
+            z-index: 2;
+            pointer-events: none;
+            filter: blur(2px);
+        }
+
+        .features-grid__device {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, .6));
+        }
+
+        .features-grid__glow-wrap {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 520px;
+            height: 110px;
+            z-index: 1;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .features-grid__ellipse {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .features-grid__ellipse::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .features-grid__ellipse--outer {
+            width: 100%;
+            height: 80px;
+            border: 1.5px solid rgba(35, 105, 195, .55);
+            background: radial-gradient(ellipse at center, rgba(10, 30, 58, .7) 0%, rgba(10, 30, 58, .25) 65%, transparent 85%);
+            box-shadow:
+                0 -4px 40px rgba(25, 90, 185, .35),
+                inset 0 0 0px rgba(10, 30, 58, .8);
+        }
+
+        .features-grid__ellipse--outer::after {
+            background: linear-gradient(
+                180deg,
+                transparent 15%,
+                rgba(3, 9, 18, 0.603) 40%,
+                rgba(2, 6, 14, 0.336) 70%,
+                rgba(4, 12, 24, 0.068) 100%
+            );
+        }
+
+        .features-grid__ellipse--inner {
+            width: 73%;
+            height: 40px;
+            border: 1.5px solid rgba(45, 125, 225, .75);
+            background: radial-gradient(ellipse at center, rgba(14, 42, 80, .75) 0%, rgba(10, 30, 58, .35) 65%, transparent 85%);
+            box-shadow:
+                0 3px 10px rgba(35, 115, 220, .45),
+                inset 0 0 6px rgba(14, 42, 80, .7);
+        }
+
+        .features-grid__ellipse--inner::after {
+            background: linear-gradient(
+                180deg,
+                transparent 10%,
+                rgba(3, 9, 18, 0.603) 40%,
+                rgba(2, 6, 14, 0.336) 70%,
+                rgba(4, 12, 24, 0.068) 100%
+            );
+        }
+
+        .feature-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .feature-card__icon {
+            width: 38px;
+            height: 38px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .feature-card__icon amp-img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: #647895;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* ----------------------------------------------------
+           SECTION: FEATURES PERSPECTIVE
+           ---------------------------------------------------- */
+        .perspective-section {
+            padding: 90px 0 120px;
+        }
+
+        .perspective-section__layout {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+        }
+
+        .perspective-section__content {
+            flex: 1 1 45%;
+        }
+
+        .perspective-section__content h2 {
+            margin-bottom: 20px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .perspective-section__content p {
+            max-width: 440px;
+            color: #647895;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .perspective-section__icon {
+            margin-bottom: 25px;
+        }
+
+        .perspective-section__icon amp-img {
+            width: 32px;
+        }
+
+        .perspective-section__image {
+            flex: 1 1 55%;
+        }
+
+        .perspective-section__image amp-img {
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+        }
+
+        /* ----------------------------------------------------
+           SECTION: OPINIONS
+           ---------------------------------------------------- */
+        .opinions {
+            position: relative;
+            padding: 95px 0 100px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, .05);
+            border-bottom: 1px solid rgba(255, 255, 255, .05);
+            overflow: hidden;
+        }
+
+        .opinions__bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .opinions__overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(rgba(7, 24, 48, .88), rgba(7, 24, 48, .88));
+            pointer-events: none;
+        }
+
+        .opinions > .container,
+        .opinions > h3 {
+            position: relative;
+            z-index: 2;
+        }
+
+        .opinions__content {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .opinions__quote {
+            margin-bottom: 28px;
+            font-size: 18px;
+            font-weight: 300;
+            line-height: 1.75;
+            color: #d1dceb;
+        }
+
+        .opinions__author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 32px;
+            color: #647895;
+            font-size: 13px;
+        }
+
+        .opinions__avatar {
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, .1);
+            overflow: hidden;
+        }
+
+        .opinions__bullets {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+        }
+
+        .opinions__bullets .bullet {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2a3d58;
+        }
+
+        .opinions__bullets .bullet.active {
+            background: #3379d4;
+        }
+
+        /* ----------------------------------------------------
+           SECTION: DOWNLOAD APP
+           ---------------------------------------------------- */
+        .download-section {
+            padding: 85px 0 110px;
+            text-align: center;
+        }
+
+        .download-section__content {
+            max-width: 600px;
+            margin: 0 auto 55px;
+        }
+
+        .download-section__content h2 {
+            margin-bottom: 14px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .download-section__content p {
+            max-width: 490px;
+            margin: 0 auto;
+            color: #647895;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .download-section__screens {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            margin-bottom: 45px;
+        }
+
+        .download-section__action {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* ----------------------------------------------------
+           FOOTER
+           ---------------------------------------------------- */
+        .footer {
+            padding: 26px 0 32px;
+            border-top: 1px solid rgba(255, 255, 255, .07);
+        }
+
+        .footer__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #647895;
+            font-size: 11px;
+        }
+
+        .footer__links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .footer__links a {
+            transition: color .2s ease;
+        }
+
+        .footer__links a:hover {
+            color: #ffffff;
+        }
+
+        .footer__copyright {
+            margin: 0;
+        }
+
+        /* ----------------------------------------------------
+           AMP SIDEBAR
+           ---------------------------------------------------- */
+        amp-sidebar {
+            background: #0A2345;
+        }
+
+        .sidebar-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(51, 121, 212, .2);
+            color: #ffffff;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 90px 30px 30px;
+        }
+
+        .sidebar-nav a {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* ----------------------------------------------------
+           ADAPTIVE / MEDIA QUERIES
+           ---------------------------------------------------- */
+        @media (max-width: 960px) {
+            .headphones-promo__layout {
+                gap: 30px;
+            }
+
+            .features-grid__body {
+                gap: 20px;
+            }
+
+            .features-grid__phone {
+                flex: 0 0 230px;
+            }
+
+            .features-grid__glow-wrap {
+                width: 380px;
+            }
+
+            .perspective-section__layout {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .headphones-promo__layout {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .headphones-promo__layout p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .features-grid__body {
+                flex-direction: column;
+                align-items: center;
+                gap: 45px;
+            }
+
+            .features-grid__col {
+                width: 100%;
+                max-width: 440px;
+                gap: 35px;
+            }
+
+            .feature-card {
+                align-items: center;
+                text-align: center;
+            }
+
+            .features-grid__phone {
+                order: -1;
+            }
+
+            .perspective-section__layout {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .perspective-section__layout .perspective-section__icon {
+                display: flex;
+                justify-content: center;
+            }
+
+            .perspective-section__layout p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero__screens {
+                gap: 15px;
+            }
+
+            .screen {
+                flex: 0 0 170px;
+            }
+
+            .screen--left,
+            .screen--right {
+                transform: scale(.88);
+            }
+        }
+
+        @media (max-width: 540px) {
+            .hero__content h1 {
+                font-size: 28px;
+            }
+
+            .screen {
+                flex: 0 0 140px;
+            }
+
+            .screen--left,
+            .screen--right {
+                display: none;
+            }
+
+            .footer__inner {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .footer__links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 14px 18px;
+            }
+        }
+    </style>
+
+    <style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style><noscript><style amp-boilerplate>body{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}</style></noscript>
+</head>
+<body>
+
+    <!-- AMP-навигация: заменяет нерабочий гамбургер из исходной вёрстки -->
+    <amp-sidebar id="sidebar" layout="nodisplay" side="right">
+        <button class="sidebar-close" type="button" aria-label="Закрыть меню" on="tap:sidebar.close">×</button>
+        <nav class="sidebar-nav">
+            <a href="#" on="tap:sidebar.close">Homepage</a>
+            <a href="#" on="tap:sidebar.close">Services</a>
+            <a href="#" on="tap:sidebar.close">About us</a>
+            <a href="#" on="tap:sidebar.close">Contact</a>
+        </nav>
+    </amp-sidebar>
+
+    <!-- ==================== HEADER & HERO ==================== -->
+    <header class="header">
+        <div class="container">
+            <div class="header__top">
+                <a class="logo" href="#">
+                    <amp-img src="../assets/Header/Logo%20%231/Logo.png" width="34" height="27" layout="fixed" object-fit="contain" alt="Coeluso Logo"></amp-img>
+                    <span>Coeluso</span>
+                </a>
+
+                <button class="menu-button" type="button" aria-label="Открыть меню" on="tap:sidebar.toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <div class="hero">
+                <div class="hero__content">
+                    <h1>
+                        <span>Coeluso</span> is free PSD template
+                    </h1>
+                    <p>
+                        Coeluso is free PSD template with clean fonts and elegant Music Mobile Application.
+                    </p>
+                    <a class="button" href="#features">
+                        Explore template
+                    </a>
+                </div>
+
+                <!-- Блок экранов с фоновым широким эквалайзером -->
+                <div class="hero__showcase">
+                    <div class="hero__wave" aria-hidden="true">
+                        <amp-img src="../assets/Header/Screens/Vector%20Smart%20Object%20copy.png" width="1999" height="471" layout="responsive" alt=""></amp-img>
+                    </div>
+
+                    <div class="hero__screens">
+                        <div class="screen screen--left">
+                            <amp-img src="../assets/Header/Screens/Warstwa%202.png" width="371" height="660" layout="responsive" alt="Экран входа в приложение"></amp-img>
+                        </div>
+                        <div class="screen screen--center">
+                            <amp-img src="../assets/Header/Screens/Warstwa%203.png" width="327" height="580" layout="responsive" data-hero alt="Главный экран приложения Coeluso"></amp-img>
+                        </div>
+                        <div class="screen screen--right">
+                            <amp-img src="../assets/Header/Screens/Warstwa%204.png" width="326" height="580" layout="responsive" alt="Экран плеера"></amp-img>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ==================== SECTION: HEADPHONES PROMO ==================== -->
+        <section class="headphones-promo" id="features">
+            <div class="container">
+                <div class="headphones-promo__layout">
+                    <div class="headphones-promo__image">
+                        <amp-img src="../assets/Features/Headphones%20%231/Headphones.png" width="848" height="571" layout="responsive" alt="Наушники Coeluso"></amp-img>
+                    </div>
+                    <div class="headphones-promo__content">
+                        <h2>
+                            <span>Coeluso</span> is free PSD template
+                        </h2>
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut fermentum condimentum massa, in sagittis dolor feugiat id. Morbi pharetra elit non lorem elementum iaculis. Curabitur aliquet lacus sit amet metus molestie ultrices vel in nibh. Sed sit amet feugiat turpis, ut bibendum velit. In et felis mauris.
+                        </p>
+                        <a class="button" href="#">
+                            View more
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION: COELUSO WITH A LOT OF FEATURES ==================== -->
+        <section class="features-grid">
+            <div class="container">
+                <h2 class="features-grid__title">
+                    <span>Coeluso</span> with a lot of features
+                </h2>
+
+                <div class="features-grid__body">
+                    <!-- Левая колонка -->
+                    <div class="features-grid__col features-grid__col--left">
+                        <article class="feature-card">
+                            <div class="feature-card__icon">
+                                <amp-img src="../assets/Features/Speaker%20%231/Speaker.png" width="38" height="38" layout="fixed" object-fit="contain" alt="Speaker icon"></amp-img>
+                            </div>
+                            <h3>Lorem ipsum dolor sit amet</h3>
+                            <p>Consectetur adipiscing elit. Ut fermentum condimentum massa, in sagittis dolor feugiat id. Morbi pharetra elit non lorem elementum iaculis.</p>
+                        </article>
+
+                        <article class="feature-card">
+                            <div class="feature-card__icon">
+                                <amp-img src="../assets/Features/Activity%20%231/Activity.png" width="38" height="38" layout="fixed" object-fit="contain" alt="Activity icon"></amp-img>
+                            </div>
+                            <h3>Lorem ipsum dolor sit amet</h3>
+                            <p>Consectetur adipiscing elit. Ut fermentum condimentum massa, in sagittis dolor feugiat id. Morbi pharetra elit non lorem elementum iaculis.</p>
+                        </article>
+                    </div>
+
+                    <!-- Центральный телефон с двойным светящимся эллипсом -->
+                    <div class="features-grid__phone">
+                        <div class="features-grid__phone-wrap">
+                            <amp-img class="features-grid__device" src="../assets/Features/Phone/Warstwa%201.png" width="364" height="670" layout="responsive" alt="Смартфон Coeluso"></amp-img>
+
+                            <div class="features-grid__glow-wrap" aria-hidden="true">
+                                <span class="features-grid__ellipse features-grid__ellipse--outer"></span>
+                                <span class="features-grid__ellipse features-grid__ellipse--inner"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка -->
+                    <div class="features-grid__col features-grid__col--right">
+                        <article class="feature-card">
+                            <div class="feature-card__icon">
+                                <amp-img src="../assets/Features/Headphones%20%233/Headphones%20%232.png" width="38" height="38" layout="fixed" object-fit="contain" alt="Headphones icon"></amp-img>
+                            </div>
+                            <h3>Lorem ipsum dolor sit amet</h3>
+                            <p>Consectetur adipiscing elit. Ut fermentum condimentum massa, in sagittis dolor feugiat id. Morbi pharetra elit non lorem elementum iaculis.</p>
+                        </article>
+
+                        <article class="feature-card">
+                            <div class="feature-card__icon">
+                                <amp-img src="../assets/Features/CD%20%231/CD.png" width="38" height="38" layout="fixed" object-fit="contain" alt="CD icon"></amp-img>
+                            </div>
+                            <h3>Lorem ipsum dolor sit amet</h3>
+                            <p>Consectetur adipiscing elit. Ut fermentum condimentum massa, in sagittis dolor feugiat id. Morbi pharetra elit non lorem elementum iaculis.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION: FEATURES PERSPECTIVE ==================== -->
+        <section class="perspective-section">
+            <div class="container">
+                <div class="perspective-section__layout">
+                    <div class="perspective-section__content">
+                        <div class="perspective-section__icon">
+                            <amp-img src="../assets/Features%20perspective/Text/Icon.png" width="32" height="33" layout="fixed" object-fit="contain" alt="Power icon"></amp-img>
+                        </div>
+                        <h2>Lorem ipsum dolor sit amet</h2>
+                        <p>
+                            Consectetur adipiscing elit. Ut fermentum condimentum massa, in sagittis dolor feugiat id. Morbi pharetra elit non lorem elementum iaculis. Curabitur aliquet lacus sit amet metus molestie ultrices vel in nibh. Sed sit amet feugiat turpis, ut bibendum velit. In et felis mauris.
+                        </p>
+                    </div>
+
+                    <div class="perspective-section__image">
+                        <amp-img src="../assets/Features%20perspective/Graphic.png" width="1034" height="709" layout="responsive" alt="Интерфейсы приложения в изометрии"></amp-img>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION: OPINIONS ==================== -->
+        <section class="opinions">
+            <amp-img class="opinions__bg" src="../assets/Opinions/Photo/Layer%2011.png" layout="fill" object-fit="cover" alt=""></amp-img>
+            <div class="opinions__overlay" aria-hidden="true"></div>
+            <h3>.</h3>
+            <div class="container">
+                <div class="opinions__content">
+                    <p class="opinions__quote">
+                        Consectetur adipiscing elit. Ut fermentum condimentum massa, in sagittis dolor feugiat id. Morbi pharetra elit non lorem elementum iaculis.
+                    </p>
+
+                    <div class="opinions__author">
+                        <amp-img class="opinions__avatar" src="../assets/Opinions/Text%20%231/Layer%2010.png" width="42" height="42" layout="fixed" object-fit="cover" alt="Patryk Wasik"></amp-img>
+                        <span>Patryk Wasik, Graphic designer at SYMU</span>
+                    </div>
+
+                    <div class="opinions__bullets">
+                        <span class="bullet"></span>
+                        <span class="bullet active"></span>
+                        <span class="bullet"></span>
+                        <span class="bullet"></span>
+                        <span class="bullet"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION: DOWNLOAD APP ==================== -->
+        <section class="download-section">
+            <div class="container">
+                <div class="download-section__content">
+                    <h2>Discover new music &amp; stuff</h2>
+                    <p>
+                        Consectetur adipiscing elit. Ut fermentum condimentum massa, in sagittis dolor feugiat id. Morbi pharetra elit non lorem elementum iaculis.
+                    </p>
+                </div>
+
+                <div class="download-section__screens">
+                    <div class="screen screen--left">
+                        <amp-img src="../assets/Download%20App/Coeluso%20%231/Warstwa%203%20copy.png" width="267" height="474" layout="responsive" alt="Левый экран интерфейса"></amp-img>
+                    </div>
+                    <div class="screen screen--center">
+                        <amp-img src="../assets/Download%20App/Coeluso%20%231/Warstwa%201%20copy.png" width="364" height="670" layout="responsive" alt="Центральный смартфон"></amp-img>
+                    </div>
+                    <div class="screen screen--right">
+                        <amp-img src="../assets/Download%20App/Coeluso%20%231/Warstwa%204%20copy.png" width="266" height="474" layout="responsive" alt="Правый экран интерфейса"></amp-img>
+                    </div>
+                </div>
+
+                <div class="download-section__action">
+                    <a class="button" href="#">
+                        Download our app
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner">
+                <nav class="footer__links">
+                    <a href="#">Homepage</a>
+                    <a href="#">Services</a>
+                    <a href="#">About us</a>
+                    <a href="#">Contact</a>
+                </nav>
+
+                <p class="footer__copyright">
+                    Copyright &copy; 2015. All rights reserved by Coeluso
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
