@@ -13,8 +13,9 @@ AMP-версия одностраничного шаблона **Coeluso** и с
 ├── css/main.css            # скомпилированный CSS исходной версии
 ├── less/main.less          # исходные стили (LESS)
 ├── pagespeed/
-│   ├── report.md           # сравнительная таблица и методика замеров
-│   └── screenshots/        # сюда складываются скриншоты PageSpeed
+│   ├── report.md           # сравнительная таблица, методика и выводы
+│   ├── amp-validation.txt  # результат проверки AMP-валидатором
+│   └── screenshots/        # скриншоты отчётов PageSpeed
 ├── scripts/
 │   └── set-site-url.ps1    # подстановка реального адреса GitHub Pages
 ├── .nojekyll               # отключает обработку Jekyll на GitHub Pages
@@ -55,7 +56,11 @@ AMP-страница: `https://eobawne.github.io/fstack11.fss.github.io/amp/`
 .\scripts\set-site-url.ps1 -BaseUrl "https://octocat.github.io/coeluso-amp/"
 ```
 
-Скрипт заменит `https://eobawne.github.io/fstack11.fss.github.io/` в `index.html`, `amp/index.html`, `README.md` и `pagespeed/report.md`. После этого закоммитьте изменения.
+Скрипт заменит плейсхолдер `https://USERNAME.github.io/REPO/` в `index.html`, `amp/index.html`, `README.md` и `pagespeed/report.md`. После этого закоммитьте изменения.
+
+> В `-BaseUrl` передаётся адрес **GitHub Pages** (`https://<username>.github.io/<repo>/`), а не URL репозитория `https://github.com/<username>/<repo>.git`.
+>
+> В этом репозитории адрес уже подставлен (`https://eobawne.github.io/fstack11.fss.github.io/`), поэтому повторный запуск скрипта ничего не изменит — плейсхолдера в файлах больше нет.
 
 > Если репозиторий называется `<username>.github.io`, адрес будет `https://<username>.github.io/` — скрипт это тоже поддерживает.
 
@@ -108,9 +113,51 @@ curl.exe -I "https://eobawne.github.io/fstack11.fss.github.io/less/main.less"
 | TBT | Total Blocking Time — блокировка главного потока |
 | CLS | Cumulative Layout Shift — сдвиги макета |
 | Speed Index | скорость заполнения экрана контентом |
-| TTI | Time to Interactive — время до интерактивности |
+| Agentic Browsing | новая категория PageSpeed Insights: агентские сценарии; `2/2` — пройдены оба |
 
-Готовая таблица и выводы — в [`pagespeed/report.md`](pagespeed/report.md).
+> **TTI (Time to Interactive) не фиксируется:** метрика удалена из Lighthouse начиная с версии 10, поэтому в отчётах PageSpeed её больше нет.
+
+> **Lighthouse доступен в DevTools Chromium** (вкладка Lighthouse), но в данной работе он **не использовался** — все замеры выполнены через pagespeed.web.dev, чтобы обе версии измерялись одинаковым инструментом и в одинаковых условиях.
+
+## Результаты PageSpeed Insights
+
+Замеры выполнены **28.11.2026** через [pagespeed.web.dev](https://pagespeed.web.dev/). Один прогон на каждую пару «страница × стратегия», Lighthouse **13.6.0**, HeadlessChrome **157**.
+
+### Сводная оценка по категориям
+
+| Категория | Оригинал mobile | AMP mobile | Оригинал desktop | AMP desktop |
+|---|---:|---:|---:|---:|
+| Performance | 92 | 97 | 100 | 100 |
+| Accessibility | 100 | 100 | 100 | 100 |
+| Best Practices | 100 | 100 | 100 | 100 |
+| SEO | 91 | 100 | 91 | 100 |
+| Agentic Browsing | 2/2 | 2/2 | 2/2 | 2/2 |
+
+### Mobile
+
+| Метрика | Оригинал | AMP | Δ | Δ, % |
+|---|---:|---:|---:|---:|
+| **Performance score** | 92 | 97 | +5 | +5.4% |
+| FCP | 1.8 s | 0.8 s | −1.0 s | −55.6% |
+| LCP | 2.9 s | 2.6 s | −0.3 s | −10.3% |
+| TBT | 0 ms | 0 ms | 0 | — |
+| CLS | 0 | 0 | 0 | — |
+| Speed Index | 4.2 s | 0.8 s | −3.4 s | −81.0% |
+
+### Desktop
+
+| Метрика | Оригинал | AMP | Δ | Δ, % |
+|---|---:|---:|---:|---:|
+| **Performance score** | 100 | 100 | 0 | 0% |
+| FCP | 0.5 s | 0.2 s | −0.3 s | −60.0% |
+| LCP | 0.6 s | 0.7 s | +0.1 s | +16.7% |
+| TBT | 0 ms | 0 ms | 0 | — |
+| CLS | 0 | 0 | 0 | — |
+| Speed Index | 0.5 s | 0.4 s | −0.1 s | −20.0% |
+
+У AMP на desktop LCP на 0.1 s больше (0.7 s против 0.6 s) — это ухудшение в пределах шума одного прогона; итоговый Performance score у обеих версий 100.
+
+Полная методика, скриншоты и выводы — в [`pagespeed/report.md`](pagespeed/report.md).
 
 ## Ограничения
 
